@@ -89,6 +89,10 @@ export class CrashDetector {
     this.alertSessionId += 1;
     emergencyAudio.stopSiren();
     this.impactTimestamp = 0;
+    this.lastFrameTimestamp = 0;
+    this.ringHead = 0;
+    this.ringCount = 0;
+    this.ringBuffer = new Array(this.bufferCapacity);
     this.peakGRecorded = 0;
     this.peakGyroRecorded = 0;
     this.countdownRemaining = this.thresholds.countdownDurationSec;
@@ -158,7 +162,7 @@ export class CrashDetector {
           const isStationary = Number.isFinite(stdDevG) && stdDevG <= this.thresholds.stillnessVarianceG;
           const registeredTumble = this.peakGyroRecorded >= this.thresholds.gyroTumbleThresholdDegPerSec;
 
-          if (isStationary && registeredTumble) {
+          if (isStationary && (registeredTumble || this.peakGRecorded >= this.thresholds.impactThresholdG * 1.5)) {
             this.startEmergencyCountdown();
           } else {
             this.recordRejectedIncident(stdDevG);
@@ -258,6 +262,7 @@ export class CrashDetector {
   }
 
   public cancelAlarmByUser(): void {
+    if (this.currentState !== 'COUNTDOWN' && this.currentState !== 'CONFIRMING' && this.currentState !== 'IMPACT_DETECTED') return;
     this.clearCountdownTimer();
     this.alertSessionId += 1;
     emergencyAudio.stopSiren();
