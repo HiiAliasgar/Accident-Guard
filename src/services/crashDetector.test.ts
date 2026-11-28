@@ -165,4 +165,18 @@ describe('CrashDetectionEngine', () => {
     expect(engine.getIncidentHistory()[0]?.location).toBeNull();
     expect(engine.getIncidentHistory()[0]?.locationStatus).toBe('UNAVAILABLE');
   });
+}
+  it('isolates listener exceptions so detection state still advances', () => {
+    const engine = new CrashDetectionEngine();
+    engine.onStateChange(() => { throw new Error('subscriber failure'); });
+    engine.processSensorFrame(frame(1000, 3.8, 0));
+    expect(engine.getState()).toBe('IMPACT_DETECTED');
+  });
+
+  it('does not confirm a crash when the sensor stream has a long gap', () => {
+    const engine = new CrashDetectionEngine();
+    engine.processSensorFrame(frame(1000, 4.0, 220));
+    engine.processSensorFrame(frame(5000, 1.0, 0));
+    expect(engine.getState()).toBe('IMPACT_DETECTED');
+  });
 });
