@@ -165,7 +165,6 @@ describe('CrashDetectionEngine', () => {
     expect(engine.getIncidentHistory()[0]?.location).toBeNull();
     expect(engine.getIncidentHistory()[0]?.locationStatus).toBe('UNAVAILABLE');
   });
-}
   it('isolates listener exceptions so detection state still advances', () => {
     const engine = new CrashDetectionEngine();
     engine.onStateChange(() => { throw new Error('subscriber failure'); });
