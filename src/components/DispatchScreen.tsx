@@ -53,7 +53,7 @@ export const DispatchScreen: React.FC<DispatchScreenProps> = ({
     {
       step: 2,
       title: 'Impact telemetry prepared (not transmitted)',
-      detail: `Peak Impact: ${(incident?.peakG ?? 4.8).toFixed(1)}g • Rotational Velocity: ${incident?.peakRotation ?? 280}°/s`,
+      detail: `Peak Impact: ${(incident?.peakG ?? 0).toFixed(1)}g • Rotational Velocity: ${incident?.peakRotation ?? 280}°/s`,
       status: 'completed',
       timestamp: Date.now() - 2000
     },
