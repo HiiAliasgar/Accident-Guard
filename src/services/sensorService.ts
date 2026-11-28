@@ -198,14 +198,12 @@ class SensorService {
       clearTimeout(this.burstTimeoutId);
       this.burstTimeoutId = null;
     }
-    if (this.isAdaptiveSampling) {
-      this.adjustSamplingRate(60);
-      this.burstTimeoutId = setTimeout(() => {
+    if (this.isAdaptiveSampling) this.adjustSamplingRate(60);
+    this.burstTimeoutId = setTimeout(() => {
         this.currentScenario = 'NONE';
         this.adjustSamplingRate(this.isPowerSaver ? 30 : 50);
         this.burstTimeoutId = null;
       }, 5000);
-    }
   }
 
   public getCurrentScenario(): SimulationScenario {
@@ -222,7 +220,9 @@ class SensorService {
     this.timerId = setInterval(() => {
       const now = Date.now();
       const point = this.generateSample(now);
-      this.callbacks.forEach((cb) => cb({ ...point }));
+      this.callbacks.forEach((cb) => {
+        try { cb({ ...point }); } catch (error) { console.error('Sensor subscriber failed:', error); }
+      });
     }, intervalMs);
   }
 
