@@ -109,14 +109,17 @@ sequenceDiagram
 
 ## Key Features
 
-- **Multi-Stage Crash Detection Engine:** Combines resultant G-force magnitude ($\|a\| = \sqrt{x^2 + y^2 + z^2}$), 3-axis gyroscope tumbling ($\|\omega\| = \sqrt{lpha^2 + eta^2 + \gamma^2}$), and a 300-sample circular ring buffer computing post-impact standard deviation to reject phone drops and road bumps.
-- **Real-Time 50Hz Canvas Oscilloscope:** Zero-GC `Float32Array` ring buffer rendering X, Y, Z, and resultant magnitude waveforms alongside a live G-Force gauge.
-- **Interactive Physics Testbench:** Test `HEAD_ON_COLLISION`, `ROLLOVER_CRASH`, `PHONE_DROP_REJECTION`, and `SPEED_BUMP_POTHOLE` through the real detection pipeline.
-- **Dual-Engine Navigation HUD:** Cockpit speedometer, road hazard alerts, and interactive map supporting both **Google Maps Platform** (optional API key) and **Leaflet / OpenStreetMap** (zero-config fallback).
-- **Honest Emergency Alert Preview:** Generates a structured SMS draft with verified GPS coordinates (or explicit `UNAVAILABLE` status—never fabricated coordinates) and lets the user review before sending.
-- **Adaptive Sampling & Hardware Support:** Supports iOS/Android `DeviceMotionEvent` permissions, Screen WakeLock, native Capacitor Haptics, and 30Hz/60Hz adaptive polling.
+- **Multi-Stage Crash Detection:** Combines accelerometer magnitude and gyroscope rotation with a post-impact observation window and motion-stability checks. These heuristics aim to reduce false triggers from phone drops, bumps, and ordinary motion; they are experimental, not validated crash classifiers.
+- **Impact & Motion Telemetry:** Tracks three-axis acceleration, resultant acceleration (G-force), and rotational velocity to help visualize and inspect motion events.
+- **Live Sensor Oscilloscope:** Canvas-based telemetry visualization displays X, Y, Z, and resultant acceleration signals alongside a live G-force indicator.
+- **Crash Simulation & Testing:** Includes simulation scenarios for head-on collision, rollover, phone-drop rejection, and speed-bump/pothole events so the detection flow can be exercised without a real incident.
+- **Emergency Countdown & Cancellation:** Presents a countdown and an explicit “I'M OK” cancellation option when a suspected incident is detected.
+- **Location-Aware Alert Preparation:** Retrieves device location when available and prepares an emergency-message draft with coordinates and location status for the user to review. It does not silently send messages.
+- **Navigation HUD & Road-Hazard UI:** Provides a cockpit-style display, speed readout, hazard notifications, and map integration.
+- **Map Provider Options:** Supports Google Maps with an optional API key and a Leaflet/OpenStreetMap fallback.
+- **Mobile Hardware Integration:** Supports device motion permissions, adaptive sampling, screen wake lock where supported, and haptic feedback through Capacitor.
+- **Event & Settings Interface:** Provides event history and settings for detection parameters and alert-related preferences.
 
----
 
 ## Detection Thresholds & Rationale
 
