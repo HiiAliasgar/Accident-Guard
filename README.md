@@ -6,8 +6,7 @@
 
 **Experimental Smartphone-Based Crash Detection, Telemetry HUD & Location-Aware Emergency Alert Prototype**
 
-[![CI](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/ci.yml/badge.svg)](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/ci.yml)
-[![Deploy](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/deploy.yml/badge.svg)](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/deploy.yml)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](./LICENSE)
 
 AccidentGuard is a cross-platform road safety prototype built with **React, TypeScript, Vite, and Capacitor (Android)**. It processes live 3-axis accelerometer and gyroscope telemetry through a multi-stage crash-detection state machine, filters out common false positives (such as phone drops and speed bumps), and prepares a location-aware emergency alert workflow.
