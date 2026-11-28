@@ -221,9 +221,8 @@ export const App: React.FC = () => {
       }
       setIncidents(crashDetector.getIncidentHistory());
 
-      if ((newState === 'ALERT_TRIGGERED' || newState === 'DISPATCHED') && incident) {
-        triggerFavoriteContactSms(incident);
-      }
+      // Do not launch an SMS composer automatically on alert state changes.
+      // The user must explicitly choose to prepare/share an alert.
 
       if (newState === 'IMPACT_DETECTED' || newState === 'CONFIRMING' || newState === 'ALERT_TRIGGERED') {
         hardwareService.triggerEmergencyVibration();
