@@ -49,22 +49,7 @@ import {
 import { emergencyAudio } from './services/audioService';
 import { hardwareService } from './services/hardwareService';
 
-const INITIAL_CONTACTS: EmergencyContact[] = [
-  {
-    id: 'contact-1',
-    name: 'Sarah Mercer',
-    relationship: 'Spouse',
-    phone: '+1 (415) 555-0192',
-    isPrimary: true
-  },
-  {
-    id: 'contact-2',
-    name: 'Dr. Michael Chen',
-    relationship: 'Family Physician',
-    phone: '+1 (415) 555-8833',
-    isPrimary: false
-  }
-];
+const INITIAL_CONTACTS: EmergencyContact[] = [];
 
 export const App: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<'navigation' | 'sensors' | 'hospitals' | 'history' | 'settings'>('navigation');
