@@ -72,9 +72,17 @@ export class CrashDetector {
     return () => this.onCountdownTickListeners.delete(cb);
   }
 
+  private notifySafely<T>(listeners: Set<(value: T) => void>, value: T): void {
+    listeners.forEach((cb) => {
+      try { cb(value); } catch (error) { console.error('Crash detector listener failed:', error); }
+    });
+  }
+
   private setState(newState: SystemStatus, incident?: IncidentRecord | null): void {
     this.currentState = newState;
-    this.onStateChangeListeners.forEach((cb) => cb(newState, incident));
+    this.onStateChangeListeners.forEach((cb) => {
+      try { cb(newState, incident); } catch (error) { console.error('Crash detector state listener failed:', error); }
+    });
   }
 
   private clearCountdownTimer(): void {
@@ -103,7 +111,9 @@ export class CrashDetector {
    * Main telemetry intake loop - called 30-60 times per second
    */
   public processSensorFrame(point: SensorDataPoint): void {
-    if (this.lastFrameTimestamp > 0 && point.timestamp < this.lastFrameTimestamp) {
+    // A clock rollback or long sensor pause invalidates the temporal evidence window.
+    if (this.lastFrameTimestamp > 0 &&
+      (point.timestamp < this.lastFrameTimestamp || point.timestamp - this.lastFrameTimestamp > 2000)) {
       this.handleSensorInterruption();
     }
     this.lastFrameTimestamp = point.timestamp;
@@ -224,7 +234,7 @@ export class CrashDetector {
 
     this.countdownRemaining = this.thresholds.countdownDurationSec;
     this.setState('COUNTDOWN');
-    this.onCountdownTickListeners.forEach((cb) => cb(this.countdownRemaining));
+    this.onCountdownTickListeners.forEach((cb) => { try { cb(this.countdownRemaining); } catch (error) { console.error('Countdown listener failed:', error); } });
 
     emergencyAudio.startSiren();
 
@@ -235,7 +245,7 @@ export class CrashDetector {
       }
 
       this.countdownRemaining -= 1;
-      this.onCountdownTickListeners.forEach((cb) => cb(this.countdownRemaining));
+      this.onCountdownTickListeners.forEach((cb) => { try { cb(this.countdownRemaining); } catch (error) { console.error('Countdown listener failed:', error); } });
 
       if (this.countdownRemaining <= 0) {
         this.clearCountdownTimer();
