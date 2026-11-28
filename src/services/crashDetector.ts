@@ -281,7 +281,18 @@ export class CrashDetector {
     };
 
     this.incidentHistory.unshift(record);
+    this.clearDetectionWindow();
     this.setState('NORMAL', record);
+  }
+
+  private clearDetectionWindow(): void {
+    this.impactTimestamp = 0;
+    this.peakGRecorded = 0;
+    this.peakGyroRecorded = 0;
+    this.lastFrameTimestamp = 0;
+    this.ringHead = 0;
+    this.ringCount = 0;
+    this.ringBuffer = new Array(this.bufferCapacity);
   }
 
   private async triggerEmergencyAlert(
@@ -346,6 +357,7 @@ export class CrashDetector {
     };
 
     this.incidentHistory.unshift(record);
+    this.clearDetectionWindow();
     this.setState('NORMAL', record);
   }
 }
