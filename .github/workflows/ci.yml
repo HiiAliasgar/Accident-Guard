@@ -69,13 +69,15 @@ jobs:
       - name: Run Android emulator smoke test (best-effort; runner boot failures do not block APK build)
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 18
+        timeout-minutes: 8
         with:
           api-level: 36
           target: google_apis
           arch: x86_64
           profile: pixel_2
           working-directory: android
+          emulator-options: -no-window -no-audio -no-boot-anim
+          disable-animations: true
           script: |
             set +e
             ./gradlew connectedDebugAndroidTest --no-daemon --stacktrace
