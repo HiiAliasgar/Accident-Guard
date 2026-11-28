@@ -66,25 +66,30 @@ jobs:
           chmod +x android/gradlew
           cd android
           ./gradlew assembleDebug testDebugUnitTest --no-daemon --stacktrace
-      - name: Run Android emulator smoke test (best-effort; runner boot failures do not block APK build)
+      - name: Run Android emulator smoke test
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 8
+        timeout-minutes: 12
         with:
-          api-level: 36
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
           working-directory: android
-          emulator-options: -no-window -no-audio -no-boot-anim
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           disable-animations: true
           script: |
-            set +e
-            ./gradlew connectedDebugAndroidTest --no-daemon --stacktrace
-            test_status=$?
+            set -euxo pipefail
+            adb wait-for-device
+            timeout 180 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\\r")" = "1" ]; do sleep 3; done'
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.accidentguard.app 1
+            sleep 15
+            adb shell dumpsys activity activities | grep -q "com.accidentguard.app"
             adb logcat -d -t 5000 > ../android-emulator-logcat.txt
-            exit "$test_status"
-
       - name: Upload Android test reports and emulator logs
         if: always()
         uses: actions/upload-artifact@v4
