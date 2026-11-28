@@ -173,7 +173,7 @@ export const DispatchScreen: React.FC<DispatchScreenProps> = ({
             </p>
           </div>
           <div className="hospital-eta-badge">
-            <span className="eta-num">{nearestHospital.etaMinutes ?? 4}</span>
+            <span className="eta-num">{nearestHospital.etaMinutes ?? '—'}</span>
             <span className="eta-unit">MIN ETA</span>
             <span className="distance-num">({nearestHospital.distanceKm} km away)</span>
           </div>
