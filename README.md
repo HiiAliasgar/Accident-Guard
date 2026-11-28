@@ -197,3 +197,39 @@ Modern mobile browsers require **HTTPS** for `DeviceMotionEvent` and Geolocation
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+## Hackathon / Major-Project Presentation
+
+### Problem
+A phone-based prototype that explores whether motion signals, post-impact motion checks, a user cancellation window, and location-aware alert preparation can be combined into a road-safety workflow. This project is an engineering prototype, not a validated crash detector.
+
+### What the demo can prove
+- A sensor or simulation input can be visualized and passed into a deterministic detection state machine.
+- A configurable impact threshold and post-event observation window are implemented.
+- Simulated scenarios let judges inspect detection and false-positive rejection paths without unsafe testing.
+- Location is permission-based; failed GPS retrieval is represented as unavailable instead of substituting fabricated coordinates.
+- An alert preview, editable contact list, and user-reviewed message draft demonstrate the interaction concept.
+
+### What the demo does not prove
+No crash-detection accuracy, recall, precision, latency, battery performance, background reliability, road hazard truth, ambulance dispatch, hospital connectivity, or emergency-response outcome has been measured or established. Route speeds, road alerts, route waypoints, and hospital fixtures are simulation/demo content.
+
+### Judge-facing demo flow (3–5 minutes)
+1. Open the app and explain the safety disclaimer and demo-only route/hospital data.
+2. Show the sensor graph and explain acceleration magnitude and rotation telemetry.
+3. Run a benign/drop or bump scenario to demonstrate rejection (if the simulation behaves as expected).
+4. Run the collision scenario and explain the staged state transitions and confirmation window.
+5. Cancel the countdown to show the user override and incident log.
+6. Run the demo again, let the countdown finish, and inspect the alert preview and GPS status (no emergency service is contacted).
+7. Explain the validation plan: labeled sensor datasets, device testing, consent, controlled tests, and metrics before making safety claims.
+
+### Engineering roadmap
+- [ ] Collect and document a consented, labeled inertial dataset; define train/validation/test separation by participant and device.
+- [ ] Benchmark false positives per driving hour, event recall, precision, detection delay, and GPS availability; report confidence intervals.
+- [ ] Test across Android devices, orientations, sensor sampling rates, mounting positions, and OS background restrictions.
+- [ ] Add an opt-in privacy-preserving incident export with user review, redaction, and retention controls.
+- [ ] Replace demo route/hazard/hospital data with trustworthy sources and freshness indicators before presenting them as real.
+- [ ] Design a secure, audited backend and opt-in contact workflow; do not connect real dispatch without authorization, verification, and safety review.
+- [ ] Add accessibility, battery, offline, permission-denied, and failure-path tests.
+
+### Suggested hackathon pitch
+“AccidentGuard is a smartphone-based road-safety prototype that combines inertial telemetry, staged event confirmation, false-positive rejection experiments, and a user-reviewed location alert workflow. Rather than claim that an unvalidated model can detect every crash, we expose the decision process, provide simulation-based testing, and outline measurable validation requirements.”
