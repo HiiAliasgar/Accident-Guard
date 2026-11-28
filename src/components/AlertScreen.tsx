@@ -114,7 +114,7 @@ export const AlertScreen: React.FC<AlertScreenProps> = ({
             id="btn-dispatch-now"
           >
             <PhoneCall size={18} className="mr-2" />
-            <span>PREPARE EMERGENCY ALERT NOW (SKIP WAIT)</span>
+            <span>PREPARE ALERT PREVIEW NOW (SKIP WAIT)</span>
           </button>
         </div>
 
