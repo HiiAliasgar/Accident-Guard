@@ -39,6 +39,15 @@ jobs:
           done
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/accidentguard-upload-key.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/accidentguard-upload-key.jks" >> "$GITHUB_ENV"
+      - name: Validate Google Play upload credentials
+        if: ${{ inputs.upload_to_play }}
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is required when Play upload is enabled."
+            exit 1
+          fi
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -57,7 +66,7 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Install dependencies and run checks
         run: |
-          npm install
+          npm ci
           npm test
           npm run build:android
           npx cap sync android
