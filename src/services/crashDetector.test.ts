@@ -176,6 +176,10 @@ describe('CrashDetectionEngine', () => {
     const engine = new CrashDetectionEngine();
     engine.processSensorFrame(frame(1000, 4.0, 220));
     engine.processSensorFrame(frame(5000, 1.0, 0));
-    expect(engine.getState()).toBe('IMPACT_DETECTED');
+    expect(engine.getState()).toBe('CONFIRMING');
+    // The interruption cleared the prior evidence; one fresh sample cannot confirm stillness.
+    engine.processSensorFrame(frame(5100, 1.0, 0));
+    expect(engine.getState()).toBe('NORMAL');
+    expect(engine.getIncidentHistory()[0]?.classification).toBe('FALSE_ALARM_STILLNESS_FAILED');
   });
 });
