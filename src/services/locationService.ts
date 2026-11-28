@@ -120,7 +120,7 @@ export async function getCurrentCoordinates(): Promise<Coordinates> {
     };
   } catch {
   return new Promise((resolve, reject) => {
-    if ('geolocation' in navigator) {
+    if (typeof navigator !== 'undefined' && 'geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           resolve({
