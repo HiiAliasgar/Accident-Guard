@@ -1,5 +1,9 @@
 # AccidentGuard
 
+> **Safety & demo limitations:** AccidentGuard is an experimental student prototype, not a certified crash detector or emergency-response system. Sensor thresholds are heuristic and have not been validated on real crash datasets or devices. Road alerts, route and speed telemetry are simulated; hospital fixtures are demonstration-only and not verified. No emergency services are contacted automatically. Do not rely on this app for safety-critical use; in an emergency contact local services directly.
+
+
+
 **Experimental Smartphone-Based Crash Detection, Telemetry HUD & Location-Aware Emergency Alert Prototype**
 
 [![CI](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/ci.yml/badge.svg)](https://github.com/HiiAliasgar/Accident-Guard/actions/workflows/ci.yml)
