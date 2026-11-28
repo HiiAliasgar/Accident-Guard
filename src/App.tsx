@@ -79,7 +79,30 @@ export const App: React.FC = () => {
   const [coords, setCoords] = useState<Coordinates | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [hospitals, setHospitals] = useState<Hospital[]>(DEFAULT_HOSPITALS);
-  const [contacts, setContacts] = useState<EmergencyContact[]>(INITIAL_CONTACTS);
+  const [contacts, setContacts] = useState<EmergencyContact[]>(() => {
+    if (typeof window === 'undefined') return INITIAL_CONTACTS;
+    try {
+      const stored = localStorage.getItem('accidentguard_emergency_contacts');
+      if (!stored) return INITIAL_CONTACTS;
+      const parsed: unknown = JSON.parse(stored);
+      if (!Array.isArray(parsed)) return INITIAL_CONTACTS;
+      return parsed.filter((item): item is EmergencyContact =>
+        item && typeof item.id === 'string' && typeof item.name === 'string' &&
+        typeof item.phone === 'string' && typeof item.relationship === 'string' &&
+        typeof item.isPrimary === 'boolean'
+      );
+    } catch {
+      return INITIAL_CONTACTS;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('accidentguard_emergency_contacts', JSON.stringify(contacts));
+    } catch (error) {
+      console.warn('Unable to save emergency contacts locally:', error);
+    }
+  }, [contacts]);
 
   // Map Engine & API Key State
   const [mapEngine, setMapEngine] = useState<MapEngine>(() => {
