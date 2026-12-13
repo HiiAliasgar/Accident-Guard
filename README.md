@@ -197,7 +197,6 @@ Modern mobile browsers require **HTTPS** for `DeviceMotionEvent` and Geolocation
 
 MIT — see [LICENSE](./LICENSE).
 
-## Hackathon / Major-Project Presentation
 
 ### Problem
 A phone-based prototype that explores whether motion signals, post-impact motion checks, a user cancellation window, and location-aware alert preparation can be combined into a road-safety workflow. This project is an engineering prototype, not a validated crash detector.
